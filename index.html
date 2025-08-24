@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>狂気博士のバーチャル・オートマタ実験室</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=DotGothic16&display=swap" rel="stylesheet">
+    <style>
+        /* Y2K/WinXP スタイル */
+        body {
+            background: #008080; /* Classic Teal background */
+            font-family: 'DotGothic16', sans-serif;
+        }
+        .font-pixel {
+            font-family: 'VT323', monospace;
+        }
+        .xp-window {
+            background: #c0c0c0; /* Silver */
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+        }
+        .title-bar {
+            background: linear-gradient(to right, #000080, #1084d0); /* Navy to Blue gradient */
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px #000;
+        }
+        .title-bar-buttons {
+            display: flex;
+        }
+        .title-bar-buttons span {
+            width: 20px;
+            height: 20px;
+            background: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+            margin-left: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'sans-serif';
+            font-weight: bold;
+        }
+        .content-area {
+            padding: 1rem;
+        }
+        .xp-button {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            padding: 6px 12px;
+            font-weight: bold;
+        }
+        .xp-button:active, .xp-button.active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            background: #b0b0b0;
+        }
+        .xp-fieldset {
+            border: 2px inset #ffffff;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-image: initial;
+        }
+        .xp-fieldset legend {
+            background: #c0c0c0;
+            padding: 0 0.5rem;
+            font-weight: bold;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .blinking-cursor {
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl xp-window rounded-none">
+        <!-- タイトルバー -->
+        <div class="title-bar">
+            <span>C:\Kagekin\Automaton.exe</span>
+            <div class="title-bar-buttons">
+                <span>_</span><span>&#9633;</span><span>X</span>
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <header class="text-center mb-4">
+                <h1 class="text-2xl md:text-4xl font-bold text-blue-800 font-pixel">
+                    <marquee behavior="alternate" scrollamount="5">*** Dr.Kagekin's Virtual Automaton Lab ***</marquee>
+                </h1>
+                <p class="text-gray-700">被検体の魂の動きを観測せよ！</p>
+            </header>
+
+            <!-- オートマタ表示エリア -->
+            <div class="relative w-full h-80 bg-gray-500 rounded-none border-2 border-gray-800 inset-border mb-6 flex items-center justify-center" style="border-style: inset;">
+                <!-- 土台の箱 -->
+                <div class="absolute bottom-0 w-4/5 h-2/5 bg-yellow-800/80 border-4 border-yellow-900/90 rounded-none" style="background-image: repeating-linear-gradient(45deg, #854d0e, #854d0e 10px, #a16207 10px, #a16207 20px);"></div>
+                <div id="mechanism" class="absolute" style="bottom: 35%; left: 50%; transform: translateX(-50%);">
+                    <div id="cam" class="absolute w-16 h-16 bg-red-500 border-2 border-red-800 rounded-full" style="top: -32px; left: -32px; transition: all 0.2s ease;"></div>
+                    <div class="absolute w-4 h-4 bg-gray-800 rounded-full border-2 border-gray-900" style="top: -8px; left: -8px;"></div>
+                </div>
+                <div id="follower" class="absolute w-4 bg-gray-400 border-2 border-gray-600" style="left: calc(50% - 8px); bottom: 48%; height: 80px; transition: transform 0.05s linear;">
+                    <div id="subject" class="absolute -top-16 -left-6 w-16 h-16">
+                        <svg viewBox="0 0 100 100" class="w-full h-full"><g><path d="M 50,10 C 20,10 10,40 10,60 C 10,90 40,90 50,90 C 60,90 90,90 90,60 C 90,40 80,10 50,10 Z" fill="#E2E8F0"/><path d="M 20,40 A 10,10 0 0,1 40,40 A 10,10 0 0,1 20,40" fill="#1a202c"/><path d="M 60,40 A 10,10 0 0,1 80,40 A 10,10 0 0,1 60,40" fill="#1a202c"/><circle cx="30" cy="40" r="3" fill="white"/><circle cx="70" cy="40" r="3" fill="white"/><path d="M 45,65 Q 50,75 55,65" stroke="#1a202c" stroke-width="4" fill="none"/><path d="M 10,50 L 1,20 M 90,50 L 99,20" stroke="#E2E8F0" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>
+                    </div>
+                </div>
+                <div id="handle-arm" class="absolute w-20 h-2 bg-gray-600" style="bottom: 35%; left: calc(50% + 20px); transform-origin: -20px 50%;"></div>
+                <div id="handle-grip" class="absolute w-6 h-6 bg-blue-500 rounded-full border-2 border-blue-700" style="bottom: calc(35% - 11px); left: calc(50% + 57px);"></div>
+            </div>
+
+            <!-- コントロールパネル -->
+            <fieldset class="xp-fieldset">
+                <legend>コントロールパネル</legend>
+                <div class="mb-4">
+                    <label class="block mb-2 text-md">魂の形(カム)を選択せよ:</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button data-cam="eccentric" class="cam-btn flex-1 xp-button active">円形カム</button>
+                        <button data-cam="egg" class="cam-btn flex-1 xp-button">卵形カム</button>
+                        <button data-cam="snail" class="cam-btn flex-1 xp-button">ドロップカム</button>
+                    </div>
+                </div>
+                <div>
+                    <label for="crank" class="block mb-2 text-md">クランクを回せ:</label>
+                    <input type="range" id="crank" min="0" max="360" value="0" class="w-full">
+                    <div class="text-center mt-2 text-gray-700">角度: <span id="angle-display">0</span>°</div>
+                </div>
+            </fieldset>
+
+            <!-- 研究日誌 -->
+            <fieldset class="xp-fieldset">
+                <legend>極秘：研究日誌.txt</legend>
+                <div class="w-full h-48 bg-black text-green-400 font-pixel text-lg p-2 overflow-y-scroll border-2 border-gray-800" style="border-style: inset;">
+                    <p class="font-bold">> 8月1日</p>
+                    <p>夏！ 自由！ 研究！ 陳腐な言葉だ！ だが、このワタシ、Dr.カゲキンの脳内に、神託のごとき天啓が舞い降りた！ そうだ…「ダンボールに魂は宿るか？」という、人類永遠の謎に、今こそ終止符を打つのだ。</p>
+                    <p class="font-bold mt-2">> 8月5日</p>
+                    <p>実験開始。仮想空間のダンボールは、現実のそれより遥かに強情で、ワタシの意のままに変形しようとしない！ 数時間格闘の末、ようやく箱と回転軸の設置に成功。だが、まだ魂は感じられない。</p>
+                    <p class="font-bold mt-2">> 8月12日</p>
+                    <p>停滞。クランクを回せど、回せど、そこに生命の躍動はない。単調な回転運動は、死んだ星の軌道と同じだ。虚無だ！</p>
+                    <p class="font-bold mt-2">> 8月18日</p>
+                    <p>閃いた！ 天才的なブレークスルーだ！ 動きの単調さが問題なのだ！ 生命とは、すなわち「変化」！ そう、回転を上下運動に変換する「カム」こそが、この実験の核（コア）であり、オートマタの魂そのものなのだ！</p>
+                    <p class="font-bold mt-2">> 8月22日</p>
+                    <p>被検体のデザインに行き詰まる。悩んでいるうちに、近所の野良猫にラップバトルを挑むという、別の重要な実験に没頭してしまった。猫は強かった。</p>
+                    <p class="font-bold mt-2">> 8月23日</p>
+                    <p>…はっ！？ 明日が締め切りだと！？ ワタシとしたことが！ だが、焦りこそが狂気を加速させる最高のスパイスよ！ よし、被検体はワタシの分身たる「ネコ」に決定だ！</p>
+                    <p class="font-bold mt-2">> 8月24日 23:44</p>
+                    <p>動いた…ついに、動いたぞォォォ！！！ Mwahahaha！ 見ろ！ カムの形を変えるたびに、被検体ネコが異なる魂の律動を奏でている！ これぞ生命の縮図！ これぞカオス！ 完成だ！<span class="blinking-cursor">_</span></p>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <script>
+        const crankSlider = document.getElementById('crank');
+        const angleDisplay = document.getElementById('angle-display');
+        const cam = document.getElementById('cam');
+        const follower = document.getElementById('follower');
+        const handleArm = document.getElementById('handle-arm');
+        const handleGrip = document.getElementById('handle-grip');
+        const camButtons = document.querySelectorAll('.cam-btn');
+
+        let currentCam = 'eccentric';
+        const amplitude = 30;
+
+        camButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentCam = button.dataset.cam;
+                camButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                updateCamShape(currentCam);
+                updateMechanism(parseInt(crankSlider.value));
+            });
+        });
+
+        crankSlider.addEventListener('input', (e) => {
+            const angle = parseInt(e.target.value);
+            updateMechanism(angle);
+        });
+        
+        function updateCamShape(shape) {
+            cam.style.borderRadius = '50%';
+            cam.style.transform = 'translate(0, 0)';
+            if (shape === 'eccentric') {
+                cam.style.transform = 'translateY(15px)';
+            } else if (shape === 'egg') {
+                cam.style.borderRadius = '50% 50% 30% 30%';
+                cam.style.height = '80px';
+            } else if (shape === 'snail') {
+                cam.style.borderRadius = '0';
+            }
+            if (shape !== 'egg') {
+                cam.style.height = '64px';
+            }
+        }
+
+        function updateMechanism(angle) {
+            angleDisplay.textContent = angle;
+            const rad = angle * (Math.PI / 180);
+
+            const rotationTransform = `rotate(${angle}deg)`;
+            cam.parentElement.style.transform = rotationTransform;
+            handleArm.style.transform = rotationTransform;
+            
+            const gripRadius = 60;
+            const gripX = gripRadius * Math.cos(rad);
+            const gripY = gripRadius * Math.sin(rad);
+            handleGrip.style.transform = `translate(${gripX}px, ${gripY}px)`;
+
+            let followerY = 0;
+            switch (currentCam) {
+                case 'eccentric':
+                    followerY = Math.sin(rad) * amplitude;
+                    break;
+                case 'egg':
+                    followerY = (Math.cos(rad) * -1 + 1) / 2 * amplitude;
+                    break;
+                case 'snail':
+                    if (angle < 340) {
+                        followerY = (angle / 340) * amplitude;
+                    } else {
+                        followerY = 0;
+                    }
+                    break;
+            }
+            follower.style.transform = `translateY(${-followerY}px)`;
+        }
+        
+        updateCamShape(currentCam);
+        updateMechanism(0);
+    </script>
+</body>
+</html>
